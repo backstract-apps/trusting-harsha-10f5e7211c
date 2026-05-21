@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: trusting-harsha-10f5e7211c-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: trusting-harsha-10f5e7211c
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

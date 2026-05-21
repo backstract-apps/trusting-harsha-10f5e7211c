@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: trusting-harsha-10f5e7211c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-1d37c4-coll-288587f061274868b3b9af7f85fb4177/ # e.g. /infallible-naveen-... trusting-harsha-10f5e7211c/
+  scaleTargetRef:
+    name: trusting-harsha-10f5e7211c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: trusting-harsha-10f5e7211c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
